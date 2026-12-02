@@ -10,7 +10,7 @@ Para que el QR se pueda escanear con un celular, la dirección codificada debe s
 
 Si no se define `BASE_URL`, el QR usa la dirección con la que abriste la página.
 
-## Ejecutar sin Docker
+
 Requiere JDK 21, Maven y un MySQL en localhost:3306 (usuario `root`, clave `root`; se puede cambiar con `DB_URL`, `DB_USER`, `DB_PASSWORD`; el QR usa `BASE_URL`).
     mvn spring-boot:run
 
