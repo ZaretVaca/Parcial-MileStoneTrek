@@ -3,10 +3,6 @@
 Java 21 · Spring Boot 4.1 · Spring Security · Spring Data JPA · MySQL 8 · Thymeleaf + Bootstrap (webjar, sin CDN) · ZXing (QR, dentro de la aplicación).
 Arquitectura: monolito MVC de dos capas (controlador y repositorio). No hay `@Service`; las reglas viven en los controladores y en métodos de las entidades.
 
-## Ejecutar con Docker Compose
-    docker compose up --build
-Abrir http://localhost:8080 — Administrador de demostración: `admin@milestonetrek.com` / `Admin1234`.
-
 Para que el QR se pueda escanear con un celular, la dirección codificada debe ser alcanzable desde el celular (no `localhost`):
 
     BASE_URL=http://192.168.1.20:8080 docker compose up --build        # Linux/Mac
