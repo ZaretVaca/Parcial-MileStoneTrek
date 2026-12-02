@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('inicio')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light">
+    <div class="page-hero">
+      <h1 class="h3">Hola, <span th:text="${#strings.arraySplit(yo.nombre, ' ')[0]}">nombre</span></h1>
+      <p>Rol activo: <b th:text="${yo.rol.etiqueta}">Rol</b>. Tu menú solo muestra lo que tu rol permite.</p>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="fs-2 fw-bold" th:text="${totalCamiones}">0</div><div class="text-muted small">Camiones registrados</div></div></div></div>
+      <div class="col-sm-6 col-lg-3" th:if="${yo.rol.name() == 'ADMINISTRADOR'}"><div class="card"><div class="card-body"><div class="fs-2 fw-bold" th:text="${totalUsuarios}">0</div><div class="text-muted small">Usuarios</div></div></div></div>
+      <div class="col-sm-6 col-lg-3" th:if="${yo.rol.name() == 'ADMINISTRADOR'}"><div class="card"><div class="card-body"><div class="fs-2 fw-bold" th:text="${pendientes}">0</div><div class="text-muted small">Cuentas pendientes de rol</div></div></div></div>
+      <div class="col-sm-6 col-lg-3" th:if="${yo.rol.name() != 'CLIENTE'}"><div class="card"><div class="card-body"><div class="fs-2 fw-bold" th:text="${viajesActivos}">0</div><div class="text-muted small" th:text="${yo.rol.name() == 'CONDUCTOR'} ? 'Mis viajes sin entregar' : 'Viajes sin entregar'">Viajes sin entregar</div></div></div></div>
+      <div class="col-sm-6 col-lg-3"><div class="card"><div class="card-body"><div class="fs-2 fw-bold" th:text="${yo.tipo.name() == 'CORPORATIVO' ? 'Interno' : 'Personal'}">Tipo</div><div class="text-muted small">Tipo de cuenta</div></div></div></div>
+    </div>
+    <div class="card"><div class="card-body" th:switch="${yo.rol.name()}">
+      <h2 class="h6">Alcance de este rol</h2>
+      <p class="mb-0" th:case="'ADMINISTRADOR'">Asigna roles a cuentas corporativas, restablece contraseñas, desactiva cuentas, registra camiones y consulta los viajes con su historial.</p>
+      <p class="mb-0" th:case="'DESPACHADOR'">Registra camiones, crea viajes (se rechaza la sobrecarga) y consulta todos los viajes con su historial.</p>
+      <p class="mb-0" th:case="'CONDUCTOR'">Consulta tus viajes asignados y registra cargue, precinto, puntos de control, novedades y entrega.</p>
+      <p class="mb-0" th:case="'SUPERVISOR_BODEGA'">Registra el pesaje en origen y destino y confirma el precinto de los viajes en curso.</p>
+      <p class="mb-0" th:case="'CLIENTE'">Consulta tus cargas y el estado de cada viaje en «Mis cargas». Cada viaje tiene un código QR que muestra su estado sin iniciar sesión.</p>
+      <p class="mb-0" th:case="'AUDITOR'">Consulta los viajes con su semáforo y alertas, verifica la integridad de la cadena de hashes y revisa la auditoría de todas las operaciones.</p>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cambiar contraseña')}"></head>
+<body class="auth-page">
+<div class="auth-shell">
+  <aside class="auth-brand">
+    <div class="brand-line"><span class="logo">M</span>MileStoneTrek</div>
+    <div class="brand-copy">
+      <h2>Cada tonelada, <em>trazada</em> de origen a destino.</h2>
+      <ul>
+        <li>Pesaje en origen y destino con control de sobrecarga.</li>
+        <li>Historial inalterable con cadena de hashes SHA-256.</li>
+        <li>Semáforo de alertas y consulta pública por código QR.</li>
+      </ul>
+    </div>
+    <small>Trazabilidad de carga pesada por carretera</small>
+  </aside>
+  <main class="auth-panel">
+  <div class="auth-card">
+    <h1 class="h4">Cambio de contraseña</h1>
+    <p class="text-muted">El Administrador restableció tu contraseña. Define una nueva para continuar.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <form th:action="@{/cambiar-clave}" method="post">
+      <label class="form-label" for="clave">Nueva contraseña</label>
+      <input class="form-control mb-3" id="clave" name="clave" type="password" required>
+      <label class="form-label" for="clave2">Repite la contraseña</label>
+      <input class="form-control mb-3" id="clave2" name="clave2" type="password" required>
+      <button class="btn btn-warning w-100 fw-bold">Guardar y continuar</button>
+    </form>
+    <form th:action="@{/logout}" method="post" class="mt-2"><button class="btn btn-outline-secondary w-100">Cerrar sesión</button></form>
+  </div>
+  </main>
+</div>
+</body>
+</html>

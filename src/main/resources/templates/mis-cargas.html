@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mis cargas')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('cargas')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light">
+    <h1 class="h3">Mis cargas</h1>
+    <p class="text-muted">Tus cargas y el estado de cada viaje. Es una consulta de solo lectura.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card"><div class="card-body">
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Código</th><th>Carga</th><th>Peso declarado</th><th>Estado</th><th>Semáforo</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="v : ${lista}">
+            <td class="fw-bold" th:text="${v.codigo}">VJ-0001</td>
+            <td th:text="${v.tipoCarga}">Carga</td>
+            <td><span th:text="${#numbers.formatDecimal(v.pesoDeclaradoTon, 1, 3)}">0</span> t</td>
+            <td><span th:replace="~{fragments/layout :: estado(${v.estado})}"></span></td>
+            <td><span th:replace="~{fragments/layout :: semaforo(${analisis[v.id].semaforo})}"></span></td>
+            <td><a class="btn btn-outline-secondary btn-sm" th:href="@{/mis-cargas/{id}(id=${v.id})}">Ver estado</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(lista)}"><td colspan="6" class="text-muted">Aún no tienes cargas registradas.</td></tr>
+        </tbody></table></div>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

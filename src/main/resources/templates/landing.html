@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243e">
+  <meta name="description" content="MileStoneTrek registra el pesaje, el precinto y cada parada de un viaje de carga pesada por carretera en un historial que no se puede alterar sin dejar rastro.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f0a800'/%3E%3Cpath d='M14 46V19l18 17 18-17v27' fill='none' stroke='%2310243e' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>MileStoneTrek · Trazabilidad de carga pesada por carretera</title>
+  <link rel="stylesheet" href="/css/landing.css" th:href="@{/css/landing.css}">
+  <script src="/js/landing.js" th:src="@{/js/landing.js}" defer></script>
+</head>
+<body class="lp">
+<a class="lp-skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ======================= Cabecera + portada ======================= -->
+<div class="lp-top">
+  <header class="lp-header lp-wrap">
+    <a class="lp-brand" href="/" th:href="@{/}" aria-label="MileStoneTrek, inicio">
+      <span class="lp-mark" aria-hidden="true">M</span>MileStoneTrek
+    </a>
+    <nav class="lp-nav" aria-label="Secciones">
+      <a href="#recorrido">Recorrido</a>
+      <a href="#semaforo">Semáforo</a>
+      <a href="#integridad">Integridad</a>
+      <a href="#roles">Roles</a>
+    </nav>
+    <div class="lp-header-actions">
+      <a class="lp-link" href="/registro" th:href="@{/registro}">Registrarme</a>
+      <a class="lp-btn lp-btn-line" href="/login" th:href="@{/login}">Iniciar sesión</a>
+    </div>
+  </header>
+
+  <section class="lp-hero lp-wrap" aria-labelledby="titulo">
+    <div class="lp-hero-text">
+      <h1 id="titulo">Cada tonelada, trazada de origen a destino.</h1>
+      <p class="lp-lead">MileStoneTrek registra el pesaje, el precinto y cada parada de un viaje de carga pesada por carretera. Si alguien cambia un dato después, el sistema lo detecta.</p>
+      <div class="lp-cta">
+        <a class="lp-btn lp-btn-amber" href="/login" th:href="@{/login}">Iniciar sesión</a>
+        <a class="lp-btn lp-btn-ghost" href="/registro" th:href="@{/registro}">Crear una cuenta</a>
+      </div>
+      <p class="lp-small">¿Eres cliente y tienes el QR de tu carga? Escanéalo: ves el estado del viaje sin crear cuenta.</p>
+    </div>
+
+    <figure class="lp-ticket-wrap">
+      <div class="lp-ticket" role="img" aria-label="Ejemplo de tiquete del viaje VJ-0001: pesaje en origen 28,450 toneladas, en destino 28,400, diferencia de 0,18 por ciento, precinto coincide, semáforo verde.">
+        <div class="lp-ticket-head">
+          <strong>MILESTONETREK</strong>
+          <span>Tiquete de viaje</span>
+        </div>
+        <dl class="lp-rows">
+          <div><dt>Viaje</dt><dd>VJ-0001</dd></div>
+          <div><dt>Ruta</dt><dd>Bogotá – Cartagena</dd></div>
+          <div><dt>Camión</dt><dd>SXY123</dd></div>
+        </dl>
+        <hr class="lp-dash">
+        <dl class="lp-rows">
+          <div><dt>Pesaje origen</dt><dd>28,450 t</dd></div>
+          <div><dt>Pesaje destino</dt><dd>28,400 t</dd></div>
+          <div><dt>Diferencia</dt><dd>0,18 %</dd></div>
+          <div><dt>Tolerancia</dt><dd>1 %</dd></div>
+          <div><dt>Precinto</dt><dd>PR-1 = PR-1</dd></div>
+        </dl>
+        <hr class="lp-dash">
+        <div class="lp-verdict"><span class="lp-dot lp-dot-ok"></span><b>Verde</b> sin alertas</div>
+        <p class="lp-ticket-hash">SHA-256 del último evento<br><span>578a2141478c…d865141</span></p>
+      </div>
+      <figcaption>Datos de demostración.</figcaption>
+    </figure>
+  </section>
+</div>
+
+<main id="contenido">
+
+  <!-- ======================= Recorrido ======================= -->
+  <section class="lp-sec" id="recorrido" aria-labelledby="h-recorrido">
+    <div class="lp-wrap lp-split">
+      <div class="lp-split-head">
+        <h2 id="h-recorrido">Un viaje, registrado paso a paso</h2>
+        <p>Cada rol registra solo lo que le corresponde. Nadie puede anotar un evento que no es suyo, y cada anotación queda con su hora y su autor.</p>
+        <p>Al crear el viaje, el sistema rechaza la carga que supere la capacidad del camión.</p>
+      </div>
+      <ol class="lp-road">
+        <li><b>Despacho</b><span>Despachador. Crea el viaje y asigna camión y conductor.</span></li>
+        <li><b>Cargue</b><span>Conductor.</span></li>
+        <li><b>Precinto</b><span>Conductor. Anota el número del precinto al cargar.</span></li>
+        <li><b>Pesaje en origen</b><span>Supervisor de bodega.</span></li>
+        <li><b>Puntos de control</b><span>Conductor. Los que haga falta durante el camino.</span></li>
+        <li class="lp-road-warn"><b>Novedad</b><span>Conductor. Solo si pasa algo: llanta baja, demora, desvío.</span></li>
+        <li><b>Pesaje en destino</b><span>Supervisor de bodega.</span></li>
+        <li><b>Precinto confirmado</b><span>Supervisor de bodega. Se compara con el del cargue.</span></li>
+        <li><b>Entrega</b><span>Conductor. Cierra el viaje.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ======================= Semáforo ======================= -->
+  <section class="lp-sec lp-sec-alt" id="semaforo" aria-labelledby="h-semaforo">
+    <div class="lp-wrap lp-split">
+      <div class="lp-split-head">
+        <h2 id="h-semaforo">El semáforo se calcula, no se escribe</h2>
+        <p>Las alertas no se guardan: se recalculan siempre a partir de los eventos del viaje. Por eso nunca quedan desactualizadas ni alguien puede “pintar de verde” un viaje.</p>
+      </div>
+      <div class="lp-lights">
+        <article class="lp-light lp-light-red">
+          <h3><span class="lp-dot lp-dot-bad"></span>Rojo <small>requiere revisión</small></h3>
+          <ul>
+            <li>El peso en destino difiere más del 1 % del peso en origen. Exactamente 1 % no alerta.</li>
+            <li>El precinto confirmado en destino no es el que se registró al cargar.</li>
+            <li>La cadena de hashes no es íntegra: un dato fue alterado, un evento borrado o el historial ya no corresponde al estado.</li>
+          </ul>
+        </article>
+        <article class="lp-light lp-light-yellow">
+          <h3><span class="lp-dot lp-dot-warn"></span>Amarillo <small>con novedades</small></h3>
+          <ul><li>El conductor registró una o más novedades. Cada una genera su propia alerta.</li></ul>
+        </article>
+        <article class="lp-light lp-light-green">
+          <h3><span class="lp-dot lp-dot-ok"></span>Verde <small>sin alertas</small></h3>
+          <ul><li>Pesos dentro de la tolerancia, precinto igual y cadena íntegra.</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Integridad ======================= -->
+  <section class="lp-sec lp-sec-dark" id="integridad" aria-labelledby="h-integridad">
+    <div class="lp-wrap">
+      <div class="lp-int-head">
+        <h2 id="h-integridad">Si alguien toca un dato, se nota</h2>
+        <p>Cada evento guarda el SHA-256 de sus propios datos y del evento anterior. Cambiar un registro viejo cambia su hash, y la verificación del Auditor lo señala. Pruébalo con un viaje de ejemplo.</p>
+      </div>
+
+      <div class="lp-chain" id="cadena" data-state="intacta">
+        <ol class="lp-blocks">
+          <li class="lp-block">
+            <h3>1 · Despacho</h3>
+            <p class="lp-val">Bogotá – Cartagena</p>
+            <p class="lp-hashline"><span>Anterior</span><code>000000000000…</code></p>
+            <p class="lp-hashline"><span>Hash</span><code>7ff17dc88930…</code></p>
+          </li>
+          <li class="lp-block" id="bloque-2">
+            <h3>2 · Pesaje en origen</h3>
+            <p class="lp-val">
+              <span class="lp-v-ok">28,450 t</span>
+              <span class="lp-v-bad" aria-hidden="true">10,000 t</span>
+            </p>
+            <p class="lp-hashline"><span>Anterior</span><code>7ff17dc88930…</code></p>
+            <p class="lp-hashline"><span>Guardado</span><code>2abfbe6015fa…</code></p>
+            <p class="lp-hashline lp-v-bad" aria-hidden="true"><span>Recalculado</span><code>6d4fef930ec2…</code></p>
+          </li>
+          <li class="lp-block">
+            <h3>3 · Precinto</h3>
+            <p class="lp-val">PR-1</p>
+            <p class="lp-hashline"><span>Anterior</span><code>2abfbe6015fa…</code></p>
+            <p class="lp-hashline"><span>Hash</span><code>a218c520d5b7…</code></p>
+          </li>
+          <li class="lp-block">
+            <h3>4 · Pesaje en destino</h3>
+            <p class="lp-val">28,400 t</p>
+            <p class="lp-hashline"><span>Anterior</span><code>a218c520d5b7…</code></p>
+            <p class="lp-hashline"><span>Hash</span><code>578a2141478c…</code></p>
+          </li>
+        </ol>
+
+        <div class="lp-chain-bar">
+          <button type="button" class="lp-btn lp-btn-amber" id="alterar" aria-pressed="false">Alterar el peso en origen en la base de datos</button>
+          <p class="lp-status" id="estado-cadena" role="status">
+            <span class="lp-dot lp-dot-ok"></span><span class="lp-status-text">Cadena íntegra. Semáforo verde.</span>
+          </p>
+        </div>
+      </div>
+
+      <p class="lp-note">La cadena <b>detecta</b> alteraciones; no las impide. Quien tenga acceso directo a la base de datos puede modificar una fila, y justamente por eso la verificación la señala. La tabla de auditoría, además, es de solo agregar: registra inicios y cierres de sesión, intentos fallidos, creación de viajes, cada evento y cada verificación.</p>
+    </div>
+  </section>
+
+  <!-- ======================= Roles ======================= -->
+  <section class="lp-sec" id="roles" aria-labelledby="h-roles">
+    <div class="lp-wrap lp-split">
+      <div class="lp-split-head">
+        <h2 id="h-roles">Cada persona ve lo suyo</h2>
+        <p>El menú cambia según el rol, y el acceso se valida en el servidor: escribir la dirección de otra pantalla no abre nada que el rol no permita.</p>
+      </div>
+      <div class="lp-table-wrap">
+        <table class="lp-table">
+          <caption class="lp-sr">Qué puede hacer cada rol</caption>
+          <thead><tr><th scope="col">Rol</th><th scope="col">Puede</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Administrador</th><td>Gestionar cuentas y camiones. Consultar viajes.</td></tr>
+            <tr><th scope="row">Despachador</th><td>Crear viajes y ver todos con su historial, semáforo, alertas y QR.</td></tr>
+            <tr><th scope="row">Conductor</th><td>Ver solo sus viajes y registrar sus eventos.</td></tr>
+            <tr><th scope="row">Supervisor de bodega</th><td>Registrar el pesaje y confirmar el precinto.</td></tr>
+            <tr><th scope="row">Cliente</th><td>Ver solo sus cargas, su estado y su QR. Sin hashes ni nombres de otras personas.</td></tr>
+            <tr><th scope="row">Auditor</th><td>Consultar todo, verificar la integridad y filtrar la auditoría por usuario, acción y fechas.</td></tr>
+            <tr><th scope="row">Cualquiera con el QR</th><td>Ver el estado básico de ese viaje, sin iniciar sesión. Nada más.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= QR ======================= -->
+  <section class="lp-sec lp-sec-alt" id="qr" aria-labelledby="h-qr">
+    <div class="lp-wrap lp-split">
+      <div class="lp-split-head">
+        <h2 id="h-qr">Un QR por viaje, de solo lectura</h2>
+        <p>Cada viaje tiene un código QR que abre una página pública con su estado. Sirve para que el cliente, el portero o el transportador consulten la carga sin cuenta.</p>
+      </div>
+      <div class="lp-visible">
+        <div>
+          <h3>Quien escanea ve</h3>
+          <ul>
+            <li>Código del viaje y estado</li>
+            <li>Semáforo</li>
+            <li>Tipo de carga y peso declarado</li>
+            <li>Recorrido con fecha y hora</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quien escanea no ve</h3>
+          <ul>
+            <li>Nombres de conductores, supervisores o clientes</li>
+            <li>Hashes del historial</li>
+            <li>Ningún dato de otros viajes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= Cierre ======================= -->
+  <section class="lp-close lp-wrap" aria-labelledby="h-cierre">
+    <h2 id="h-cierre">Entra a la plataforma</h2>
+    <p>Las cuentas corporativas reciben su rol de un Administrador. Las cuentas personales entran como Cliente.</p>
+    <div class="lp-cta">
+      <a class="lp-btn lp-btn-navy" href="/login" th:href="@{/login}">Iniciar sesión</a>
+      <a class="lp-btn lp-btn-line-dark" href="/registro" th:href="@{/registro}">Registrarme</a>
+    </div>
+  </section>
+</main>
+
+<footer class="lp-footer">
+  <div class="lp-wrap lp-footer-in">
+    <span class="lp-brand lp-brand-sm"><span class="lp-mark" aria-hidden="true">M</span>MileStoneTrek</span>
+    <p>Trazabilidad de carga pesada por carretera. Todos los datos mostrados son de demostración.</p>
+  </div>
+</footer>
+</body>
+</html>

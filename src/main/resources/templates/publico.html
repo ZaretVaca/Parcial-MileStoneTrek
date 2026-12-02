@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Estado del viaje')}"></head>
+<body class="pub-page">
+<header class="pub-hero"><div class="pub-hero-inner"><span class="logo">M</span>MileStoneTrek<small>Estado del viaje</small></div></header>
+<div class="pub-container">
+  <div class="card"><div class="card-body p-4">
+    <p class="text-muted small mb-3">Consulta pública del estado de un viaje. Solo lectura: no requiere iniciar sesión.</p>
+
+    <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+      <span class="fs-4 fw-bold" th:text="${viaje.codigo}">VJ-0001</span>
+      <span th:replace="~{fragments/layout :: estado(${viaje.estado})}"></span>
+      <span th:replace="~{fragments/layout :: semaforo(${analisis.semaforo})}"></span>
+    </div>
+    <p class="text-muted" th:text="${analisis.semaforo.descripcion}">descripción</p>
+
+    <div class="row g-2 mb-3">
+      <div class="col-6"><div class="text-muted small">Carga</div><div th:text="${viaje.tipoCarga}">Carga</div></div>
+      <div class="col-6"><div class="text-muted small">Peso declarado</div><div><span th:text="${#numbers.formatDecimal(viaje.pesoDeclaradoTon, 1, 3)}">0</span> t</div></div>
+    </div>
+
+    <h2 class="h6">Recorrido</h2>
+    <ul class="list-group list-group-flush timeline">
+      <li class="list-group-item px-0 d-flex justify-content-between gap-2" th:each="e : ${historial}">
+        <span><b th:text="${e.tipo.etiqueta}">Evento</b>
+          <span class="text-muted" th:if="${e.tipo.name() == 'PUNTO_CONTROL' and e.detalle != null}" th:text="'· ' + ${e.detalle}">ubicación</span></span>
+        <span class="text-muted small text-nowrap" th:text="${#temporals.format(e.fechaHora, 'dd/MM HH:mm')}">fecha</span>
+      </li>
+    </ul>
+  </div></div>
+  <p class="pub-foot text-center small mt-3">MileStoneTrek · trazabilidad de carga pesada</p>
+</div>
+</body>
+</html>

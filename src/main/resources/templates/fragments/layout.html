@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(titulo)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2347">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffb21f'/%3E%3Cstop offset='1' stop-color='%23f97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='url(%23g)'/%3E%3Cpath d='M14 46V19l18 17 18-17v27' fill='none' stroke='%230a1f3f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title th:text="${titulo} + ' · MileStoneTrek'">MileStoneTrek</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+  <link rel="stylesheet" th:href="@{/css/milestonetrek.css}">
+  <script th:src="@{/js/milestonetrek.js}" defer></script>
+</head>
+<body>
+<nav th:fragment="menu(activo)" class="menu bg-dark text-white p-3 d-flex flex-column gap-1">
+  <div class="d-flex align-items-center gap-2 fs-5 fw-bold mb-3"><span class="logo">M</span>MileStoneTrek</div>
+  <a class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'inicio'} ? 'bg-warning text-dark fw-bold'" th:href="@{/inicio}">Inicio</a>
+
+  <a th:if="${yo.rol.name() == 'ADMINISTRADOR'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'usuarios'} ? 'bg-warning text-dark fw-bold'" th:href="@{/usuarios}">Usuarios</a>
+  <a th:if="${yo.rol.name() == 'ADMINISTRADOR' or yo.rol.name() == 'DESPACHADOR'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'camiones'} ? 'bg-warning text-dark fw-bold'" th:href="@{/camiones}">Camiones</a>
+
+  <a th:if="${yo.rol.name() == 'ADMINISTRADOR' or yo.rol.name() == 'DESPACHADOR' or yo.rol.name() == 'AUDITOR'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'viajes'} ? 'bg-warning text-dark fw-bold'" th:href="@{/viajes}">Viajes</a>
+  <a th:if="${yo.rol.name() == 'CONDUCTOR'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'viajes'} ? 'bg-warning text-dark fw-bold'" th:href="@{/viajes}">Mis viajes</a>
+  <a th:if="${yo.rol.name() == 'SUPERVISOR_BODEGA'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'viajes'} ? 'bg-warning text-dark fw-bold'" th:href="@{/viajes}">Pesaje y precinto</a>
+  <a th:if="${yo.rol.name() == 'CLIENTE'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'cargas'} ? 'bg-warning text-dark fw-bold'" th:href="@{/mis-cargas}">Mis cargas</a>
+  <a th:if="${yo.rol.name() == 'AUDITOR'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'integridad'} ? 'bg-warning text-dark fw-bold'" th:href="@{/integridad}">Integridad</a>
+  <a th:if="${yo.rol.name() == 'AUDITOR'}" class="nav-link text-white rounded px-3 py-2" th:classappend="${activo == 'auditoria'} ? 'bg-warning text-dark fw-bold'" th:href="@{/auditoria}">Auditoría</a>
+
+  <div class="mt-auto pt-3 border-top border-secondary small" th:if="${yo != null}">
+    <div class="fw-bold text-break" th:text="${yo.nombre}">Nombre</div>
+    <div class="text-white-50 mb-2" th:text="${yo.rol.etiqueta}">Rol</div>
+    <form th:action="@{/logout}" method="post"><button class="btn btn-outline-light btn-sm">Cerrar sesión</button></form>
+  </div>
+</nav>
+<span th:fragment="estado(e)" class="badge" th:classappend="${e.name() == 'ENTREGADO'} ? 'text-bg-success' : (${e.name() == 'EN_CURSO'} ? 'text-bg-primary' : 'text-bg-secondary')" th:text="${e.etiqueta}">Estado</span>
+<span th:fragment="semaforo(s)" class="badge" th:classappend="${s.name() == 'ROJO'} ? 'text-bg-danger' : (${s.name() == 'AMARILLO'} ? 'text-bg-warning' : 'text-bg-success')" th:text="${s.etiqueta}">Semáforo</span>
+<div th:fragment="mensajes">
+  <div th:if="${ok}" class="alert alert-success" th:text="${ok}"></div>
+  <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Usuarios')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('usuarios')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light">
+    <h1 class="h3">Usuarios</h1>
+    <p class="text-muted">Asigna el rol a las cuentas corporativas, restablece contraseñas o desactiva cuentas.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+      <thead><tr><th>Usuario</th><th>Tipo</th><th>Rol</th><th>Estado</th><th>Acciones</th></tr></thead>
+      <tbody>
+      <tr th:each="u : ${lista}">
+        <td><span th:text="${u.nombre}">Nombre</span><div class="small text-muted" th:text="${u.email}">correo</div></td>
+        <td th:text="${#strings.toLowerCase(u.tipo.name())}">tipo</td>
+        <td>
+          <form th:if="${u.tipo.name() == 'CORPORATIVO' and (u.rol == null or u.rol.name() != 'ADMINISTRADOR')}" th:action="@{/usuarios/{id}/rol(id=${u.id})}" method="post">
+            <select class="form-select form-select-sm auto-submit" name="rol" aria-label="Rol">
+              <option value="" th:disabled="${u.rol != null}" th:selected="${u.rol == null}">Sin rol</option>
+              <option th:each="r : ${roles}" th:value="${r}" th:text="${r.etiqueta}" th:selected="${u.rol == r}"></option>
+            </select>
+          </form>
+          <span th:unless="${u.tipo.name() == 'CORPORATIVO' and (u.rol == null or u.rol.name() != 'ADMINISTRADOR')}" th:text="${u.rol.etiqueta}">Rol</span>
+        </td>
+        <td>
+          <span th:if="${u.bloqueada}" class="badge text-bg-danger">bloqueada</span>
+          <span th:unless="${u.bloqueada}" class="badge" th:classappend="${u.estado.name() == 'ACTIVO'} ? 'text-bg-success' : (${u.estado.name() == 'PENDIENTE'} ? 'text-bg-warning' : 'text-bg-danger')" th:text="${#strings.toLowerCase(u.estado.name())}">estado</span>
+        </td>
+        <td>
+          <div class="d-flex flex-wrap gap-2">
+            <form th:action="@{/usuarios/{id}/reset(id=${u.id})}" method="post" class="d-flex gap-1">
+              <input class="form-control form-control-sm" name="clave" placeholder="Contraseña temporal" style="width:170px" required>
+              <button class="btn btn-outline-secondary btn-sm">Restablecer</button>
+            </form>
+            <form th:action="@{/usuarios/{id}/estado(id=${u.id})}" method="post" th:if="${u.rol != null and u.rol.name() != 'ADMINISTRADOR'}">
+              <button class="btn btn-sm" th:classappend="${u.estado.name() == 'ACTIVO'} ? 'btn-danger' : 'btn-outline-success'" th:text="${u.estado.name() == 'ACTIVO'} ? 'Desactivar' : 'Activar'">Desactivar</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      </tbody></table></div></div>
+  </main>
+</div>
+</body>
+</html>

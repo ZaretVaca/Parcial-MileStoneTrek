@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi carga')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('cargas')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light" style="min-width:0">
+    <a th:href="@{/mis-cargas}" class="small">&larr; Volver a mis cargas</a>
+    <h1 class="h3 mt-1 d-flex align-items-center gap-2">
+      <span th:text="${viaje.codigo}">VJ-0001</span>
+      <span th:replace="~{fragments/layout :: estado(${viaje.estado})}"></span>
+      <span th:replace="~{fragments/layout :: semaforo(${analisis.semaforo})}"></span>
+    </h1>
+    <p class="text-muted" th:text="${analisis.semaforo.descripcion}">descripción</p>
+
+    <div class="row g-3 mb-3">
+      <div class="col-lg-8"><div class="card h-100"><div class="card-body">
+        <div class="row g-3">
+          <div class="col-sm-4"><div class="text-muted small">Carga</div><div th:text="${viaje.tipoCarga}">Carga</div></div>
+          <div class="col-sm-4"><div class="text-muted small">Peso declarado</div><div><b th:text="${#numbers.formatDecimal(viaje.pesoDeclaradoTon, 1, 3)}">0</b> t</div></div>
+          <div class="col-sm-4"><div class="text-muted small">Camión</div><div th:text="${viaje.camion.placa}">ABC123</div></div>
+        </div>
+      </div></div></div>
+      <div class="col-lg-4"><div class="card h-100"><div class="card-body text-center">
+        <h2 class="h6">Código QR</h2>
+        <img th:src="@{/qr/{id}(id=${viaje.id})}" alt="Código QR de la consulta pública del viaje" style="width:150px;height:150px">
+        <div class="small text-muted mt-1">Escanéalo para ver el estado sin iniciar sesión</div>
+      </div></div></div>
+    </div>
+
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Recorrido de la carga</h2>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+        <thead><tr><th>#</th><th>Fecha y hora</th><th>Evento</th><th>Detalle</th><th>Peso</th><th>Precinto</th></tr></thead>
+        <tbody>
+          <tr th:each="e : ${historial}">
+            <td th:text="${e.secuencia}">1</td>
+            <td class="text-nowrap" th:text="${#temporals.format(e.fechaHora, 'dd/MM/yyyy HH:mm')}">fecha</td>
+            <td><span class="badge" th:classappend="${e.tipo.name() == 'NOVEDAD'} ? 'text-bg-warning' : 'text-bg-secondary'" th:text="${e.tipo.etiqueta}">Tipo</span></td>
+            <td th:text="${e.tipo.name() != 'DESPACHO' and e.detalle != null} ? ${e.detalle} : '—'">detalle</td>
+            <td class="text-nowrap" th:text="${e.pesoTon != null} ? ${#numbers.formatDecimal(e.pesoTon, 1, 3)} + ' t' : '—'">—</td>
+            <td th:text="${e.numeroPrecinto} ?: '—'">—</td>
+          </tr>
+        </tbody></table></div>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

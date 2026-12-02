@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Camiones')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('camiones')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light">
+    <h1 class="h3">Camiones</h1>
+    <p class="text-muted">Placa y capacidad de carga en toneladas. La capacidad se usa al crear viajes: no se despacha un viaje cuyo peso declarado la supere.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card mb-3"><div class="card-body">
+      <h2 class="h6">Registrar camión</h2>
+      <form th:action="@{/camiones}" method="post" class="row g-3 align-items-end">
+        <div class="col-md-5"><label class="form-label" for="placa">Placa</label>
+          <input class="form-control text-uppercase" id="placa" name="placa" maxlength="6" placeholder="SXY123" required></div>
+        <div class="col-md-5"><label class="form-label" for="capacidad">Capacidad (toneladas)</label>
+          <input class="form-control" id="capacidad" name="capacidad" inputmode="decimal" placeholder="32" required></div>
+        <div class="col-md-2"><button class="btn btn-warning w-100 fw-bold">Registrar</button></div>
+      </form>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Flota (<span th:text="${#lists.size(lista)}">0</span>)</h2>
+      <div class="table-responsive"><table class="table mb-0">
+        <thead><tr><th>Placa</th><th>Capacidad</th><th>Registrado por</th><th>Fecha</th></tr></thead>
+        <tbody>
+          <tr th:each="c : ${lista}">
+            <td class="fw-bold" th:text="${c.placa}">ABC123</td>
+            <td><span th:text="${#numbers.formatDecimal(c.capacidadTon, 1, 2)}">32</span> t</td>
+            <td th:text="${c.registradoPor}">Nombre</td>
+            <td th:text="${#temporals.format(c.creadoEn, 'dd/MM/yyyy HH:mm')}">fecha</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(lista)}"><td colspan="4" class="text-muted">Aún no hay camiones registrados.</td></tr>
+        </tbody></table></div>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

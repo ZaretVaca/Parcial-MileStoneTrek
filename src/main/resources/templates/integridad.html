@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Integridad')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('integridad')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light" style="min-width:0">
+    <h1 class="h3">Integridad de los viajes</h1>
+    <p class="text-muted">Semáforo de cada viaje: <span class="badge text-bg-danger">Rojo</span> cadena de hashes rota, diferencia de peso mayor al 1 % o precinto distinto ·
+      <span class="badge text-bg-warning">Amarillo</span> hay novedades · <span class="badge text-bg-success">Verde</span> sin alertas.
+      «Verificar integridad» deja la verificación registrada en la auditoría.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card"><div class="card-body">
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Código</th><th>Estado</th><th>Semáforo</th><th>Cadena de hashes</th><th>Alertas</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="v : ${lista}" th:with="a=${analisis[v.id]}">
+            <td class="fw-bold" th:text="${v.codigo}">VJ-0001</td>
+            <td><span th:replace="~{fragments/layout :: estado(${v.estado})}"></span></td>
+            <td><span th:replace="~{fragments/layout :: semaforo(${a.semaforo})}"></span></td>
+            <td><span th:if="${a.integridad.valida}" class="text-success">Íntegra (<span th:text="${a.integridad.eventosVerificados}">0</span> eventos)</span>
+                <span th:unless="${a.integridad.valida}" class="text-danger fw-bold" th:text="${a.integridad.motivo}">Rota</span></td>
+            <td th:text="${#lists.size(a.alertas)}">0</td>
+            <td class="text-nowrap">
+              <a class="btn btn-outline-secondary btn-sm" th:href="@{/viajes/{id}(id=${v.id})}">Ver</a>
+              <form th:action="@{/viajes/{id}/integridad(id=${v.id})}" method="post" class="d-inline">
+                <button class="btn btn-dark btn-sm">Verificar integridad</button>
+              </form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(lista)}"><td colspan="6" class="text-muted">Aún no hay viajes.</td></tr>
+        </tbody></table></div>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

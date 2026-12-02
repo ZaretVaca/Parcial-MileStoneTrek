@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Auditoría')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('auditoria')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light" style="min-width:0">
+    <h1 class="h3">Auditoría</h1>
+    <p class="text-muted">Registro de las operaciones del sistema. Solo lectura: no se puede editar ni borrar.</p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+    <div class="card mb-3"><div class="card-body">
+      <form th:action="@{/auditoria}" method="get" class="row g-3 align-items-end">
+        <div class="col-md-3"><label class="form-label" for="usuario">Usuario (correo)</label>
+          <input class="form-control" id="usuario" name="usuario" th:value="${usuario}" placeholder="pedro@"></div>
+        <div class="col-md-3"><label class="form-label" for="accion">Acción</label>
+          <select class="form-select" id="accion" name="accion">
+            <option value="">Todas</option>
+            <option th:each="a : ${acciones}" th:value="${a}" th:text="${a.etiqueta}" th:selected="${accion != null and accion == a}"></option>
+          </select></div>
+        <div class="col-md-2"><label class="form-label" for="desde">Desde</label>
+          <input class="form-control" id="desde" name="desde" type="date" th:value="${desde}"></div>
+        <div class="col-md-2"><label class="form-label" for="hasta">Hasta</label>
+          <input class="form-control" id="hasta" name="hasta" type="date" th:value="${hasta}"></div>
+        <div class="col-md-2 d-flex gap-2">
+          <button class="btn btn-warning fw-bold flex-grow-1">Filtrar</button>
+          <a class="btn btn-outline-secondary" th:href="@{/auditoria}">Limpiar</a></div>
+      </form>
+    </div></div>
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Registros (<span th:text="${#lists.size(lista)}">0</span>)
+        <small class="text-muted fw-normal" th:if="${#lists.size(lista) >= 500}">· se muestran los 500 más recientes; acota con los filtros</small></h2>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${lista}">
+            <td class="text-nowrap" th:text="${#temporals.format(r.fechaHora, 'dd/MM/yyyy HH:mm:ss')}">fecha</td>
+            <td th:text="${r.usuario}">correo</td>
+            <td><span class="badge text-bg-secondary" th:text="${r.accion.etiqueta}">Acción</span></td>
+            <td th:text="${r.detalle} ?: '—'">detalle</td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(lista)}"><td colspan="4" class="text-muted">No hay registros con esos filtros.</td></tr>
+        </tbody></table></div>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,200 @@
+/* ==========================================================================
+   MileStoneTrek — página de presentación (pública, ruta "/")
+   No usa Bootstrap. Tipografías locales (static/fonts), sin CDN.
+   Paleta: asfalto (#10243e), concreto (#e5e8eb), amarillo de señalización (#f0a800).
+   ========================================================================== */
+@font-face{font-family:"Archivo Black";src:url("../fonts/ArchivoBlack-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("../fonts/SourceSans3.ttf") format("truetype");font-weight:200 900;font-display:swap}
+
+.lp{
+  --asphalt:#10243e; --asphalt-2:#1b3a60; --asphalt-line:#2d4a70;
+  --concrete:#e5e8eb; --concrete-2:#d6dbe0; --white:#fff; --paper:#f6f6f2;
+  --amber:#f0a800; --amber-dark:#c98a00;
+  --ink:#16202c; --muted:#4d5b6a;
+  --red:#b83228; --green:#2a7a4b; --yellow:#c99700;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --text:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"DejaVu Sans Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --gutter:clamp(1.25rem,4vw,2.5rem);
+  margin:0;background:var(--white);color:var(--ink);
+  font:400 1.0625rem/1.55 var(--text);-webkit-font-smoothing:antialiased;
+}
+.lp *,.lp *::before,.lp *::after{box-sizing:border-box}
+:where(.lp) :is(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0}
+:where(.lp) :is(ul,ol){padding:0;list-style:none}
+:where(.lp) a{color:inherit}
+.lp-wrap{max-width:1180px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.lp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lp-skip{position:absolute;left:var(--gutter);top:-4rem;background:var(--amber);color:var(--asphalt);padding:.6rem 1rem;font-weight:700;z-index:10;border-radius:4px}
+.lp-skip:focus{top:.75rem}
+.lp :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* ---------- Marca ---------- */
+.lp-brand{display:inline-flex;align-items:center;gap:.65rem;font:400 1.15rem/1 var(--display);letter-spacing:.005em;text-decoration:none;color:inherit}
+.lp-mark{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:7px;background:var(--amber);color:var(--asphalt);font:400 1.05rem/1 var(--display)}
+.lp-brand-sm{font-size:1rem}
+.lp-brand-sm .lp-mark{width:28px;height:28px;font-size:.9rem}
+
+/* ---------- Botones ---------- */
+.lp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.65rem 1.3rem;border-radius:6px;border:2px solid transparent;
+  font:700 1rem/1.2 var(--text);text-decoration:none;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
+.lp-btn-amber{background:var(--amber);color:var(--asphalt)}
+.lp-btn-amber:hover{background:#ffbd2e}
+.lp-btn-ghost{border-color:var(--asphalt-line);color:#fff;background:transparent}
+.lp-btn-ghost:hover{border-color:#fff}
+.lp-btn-line{border-color:var(--asphalt-line);color:#fff;min-height:40px;padding:.4rem 1.05rem}
+.lp-btn-line:hover{border-color:#fff}
+.lp-btn-navy{background:var(--asphalt);color:#fff}
+.lp-btn-navy:hover{background:var(--asphalt-2)}
+.lp-btn-line-dark{border-color:var(--asphalt);color:var(--asphalt)}
+.lp-btn-line-dark:hover{background:var(--asphalt);color:#fff}
+.lp-link{color:#dbe5f2;text-decoration:none;font-weight:600}
+.lp-link:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- Portada ---------- */
+.lp-top{background:var(--asphalt);color:#fff;overflow:hidden}
+.lp-header{display:flex;align-items:center;gap:2rem;padding-top:1.4rem;padding-bottom:1.4rem}
+.lp-nav{display:flex;gap:1.6rem;margin-left:1.5rem}
+.lp-nav a{color:#c3d1e4;text-decoration:none;font-weight:600;font-size:.97rem}
+.lp-nav a:hover{color:#fff}
+.lp-header-actions{margin-left:auto;display:flex;align-items:center;gap:1.25rem}
+
+.lp-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,6vw,5rem);align-items:center;
+  padding-top:clamp(2.5rem,7vw,5.5rem);padding-bottom:clamp(3.5rem,8vw,6.5rem)}
+.lp-hero h1{font:400 clamp(2.5rem,5.6vw,4.4rem)/1.03 var(--display);letter-spacing:-.012em;max-width:13ch;text-wrap:balance}
+.lp-lead{margin-top:1.6rem;max-width:52ch;font-size:1.2rem;line-height:1.55;color:#d3deec}
+.lp-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.lp-small{margin-top:1.6rem;max-width:50ch;font-size:.95rem;color:#9fb3cc}
+
+/* Tiquete de báscula */
+.lp-ticket-wrap{justify-self:end;width:100%;max-width:380px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.lp-ticket-wrap figcaption{margin-top:1rem;font-size:.85rem;color:#8ea4c1;text-align:right}
+.lp-ticket{background:var(--paper);color:#1d242c;padding:1.6rem 1.6rem 2.4rem;font:400 .86rem/1.5 var(--mono);
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+          mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;
+  animation:lp-print .9s cubic-bezier(.3,.7,.2,1) .15s both}
+.lp-ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-bottom:.9rem;border-bottom:2px solid #1d242c}
+.lp-ticket-head strong{letter-spacing:.06em}
+.lp-ticket-head span{color:#5a6570}
+.lp-rows{padding:.5rem 0}
+.lp-rows>div{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}
+.lp-rows dt{color:#5a6570}
+.lp-rows dd{font-weight:700;text-align:right}
+.lp-dash{border:0;border-top:1.5px dashed #9aa3ab;margin:.3rem 0}
+.lp-verdict{display:flex;align-items:center;gap:.6rem;padding:.7rem 0 .3rem;font-size:.95rem}
+.lp-ticket-hash{margin-top:.7rem;font-size:.74rem;color:#5a6570;line-height:1.6}
+.lp-ticket-hash span{color:#1d242c;word-break:break-all}
+@keyframes lp-print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+
+/* Puntos de color del semáforo */
+.lp-dot{display:inline-block;flex:none;width:.8rem;height:.8rem;border-radius:50%;background:#888}
+.lp-dot-ok{background:var(--green)}
+.lp-dot-warn{background:var(--yellow)}
+.lp-dot-bad{background:var(--red)}
+
+/* ---------- Secciones ---------- */
+.lp-sec{padding:clamp(3.5rem,8vw,6.5rem) 0}
+.lp-sec-alt{background:var(--concrete)}
+.lp-sec-dark{background:var(--asphalt);color:#fff}
+.lp-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.lp-split-head{position:sticky;top:2rem}
+.lp-sec h2,.lp-close h2{font:400 clamp(1.8rem,3.4vw,2.6rem)/1.1 var(--display);letter-spacing:-.008em;text-wrap:balance}
+.lp-split-head p,.lp-int-head p{margin-top:1.1rem;max-width:46ch;color:var(--muted)}
+.lp-split-head p+p{margin-top:.8rem}
+.lp-sec-dark .lp-int-head p{color:#c3d1e4}
+
+/* ---------- Recorrido: carretera ---------- */
+.lp-road{position:relative;padding:.4rem 0}
+.lp-road::before{content:"";position:absolute;left:0;top:0;bottom:0;width:30px;border-radius:4px;
+  background:repeating-linear-gradient(to bottom,var(--amber) 0 14px,transparent 14px 28px) 50%/4px 100% no-repeat,var(--asphalt)}
+.lp-road li{position:relative;padding:.85rem 0 .85rem 3.9rem;border-bottom:1px solid var(--concrete-2)}
+.lp-road li:last-child{border-bottom:0}
+.lp-road li::before{content:"";position:absolute;left:8px;top:1.2rem;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--asphalt)}
+.lp-road b{display:block;font-size:1.1rem}
+.lp-road span{color:var(--muted)}
+.lp-road-warn::before{border-radius:2px;transform:rotate(45deg);background:var(--amber);border-color:var(--amber)}
+
+/* ---------- Semáforo ---------- */
+.lp-lights{display:grid;gap:0;border-top:2px solid var(--asphalt)}
+.lp-light{padding:1.4rem 0 1.5rem;border-bottom:1px solid var(--concrete-2);border-color:#b9c1c9}
+.lp-light:last-child{border-bottom:0}
+.lp-light h3{display:flex;align-items:center;gap:.7rem;font:400 1.3rem/1.2 var(--display)}
+.lp-light h3 small{font:400 1rem/1.2 var(--text);color:var(--muted)}
+.lp-light .lp-dot{width:1rem;height:1rem}
+.lp-light ul{margin-top:.8rem;display:grid;gap:.55rem}
+.lp-light li{position:relative;padding-left:1.1rem;max-width:58ch}
+.lp-light li::before{content:"";position:absolute;left:0;top:.7em;width:.45rem;height:2px;background:var(--asphalt)}
+
+/* ---------- Integridad ---------- */
+.lp-int-head{max-width:760px}
+.lp-chain{margin-top:2.6rem}
+.lp-blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem}
+.lp-block{position:relative;background:var(--asphalt-2);border:1px solid var(--asphalt-line);border-radius:6px;padding:1.1rem 1.1rem 1.2rem;min-width:0}
+.lp-block:not(:last-child)::after{content:"";position:absolute;right:-1.1rem;top:2.2rem;width:1.1rem;height:2px;background:var(--amber)}
+.lp-block h3{font:700 .95rem/1.3 var(--text);color:#c3d1e4}
+.lp-val{margin:.5rem 0 .9rem;font:400 1.25rem/1.25 var(--display)}
+.lp-hashline{display:flex;flex-direction:column;gap:.1rem;margin-top:.6rem;color:#9fb3cc;font-size:.85rem}
+.lp-hashline code{font:400 .82rem/1.3 var(--mono);color:#fff;overflow-wrap:anywhere}
+.lp-v-bad{display:none}
+.lp-chain-bar{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.8rem;margin-top:1.6rem}
+.lp-status{display:flex;align-items:center;gap:.65rem;font-weight:600;min-height:1.6rem}
+
+.lp-chain[data-state="alterada"] #bloque-2{border-color:#ff7b6e;box-shadow:0 0 0 1px #ff7b6e}
+.lp-chain[data-state="alterada"] .lp-v-ok{display:none}
+.lp-chain[data-state="alterada"] .lp-v-bad{display:inline}
+.lp-chain[data-state="alterada"] .lp-hashline.lp-v-bad{display:flex}
+.lp-chain[data-state="alterada"] .lp-hashline.lp-v-bad code{color:#ff9f95}
+.lp-chain[data-state="alterada"] .lp-status .lp-dot{background:#ff5a4a}
+
+.lp-note{margin-top:2.6rem;max-width:74ch;padding-top:1.3rem;border-top:1px solid var(--asphalt-line);color:#c3d1e4;font-size:1rem}
+.lp-note b{color:#fff}
+
+/* ---------- Tabla de roles ---------- */
+.lp-table{width:100%;border-collapse:collapse;font-size:1rem}
+.lp-table thead th{padding:.7rem 1rem .7rem 0;text-align:left;font-size:.9rem;color:var(--muted);font-weight:600;border-bottom:2px solid var(--asphalt)}
+.lp-table tbody th,.lp-table tbody td{padding:.95rem 1rem .95rem 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--concrete-2)}
+.lp-table tbody th{width:32%;font-weight:700;white-space:nowrap}
+.lp-table td{color:var(--ink)}
+.lp-table tbody tr:last-child th,.lp-table tbody tr:last-child td{border-bottom:0}
+
+/* ---------- QR ---------- */
+.lp-visible{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem)}
+.lp-visible h3{font:400 1.15rem/1.25 var(--display);padding-bottom:.8rem;border-bottom:2px solid var(--asphalt)}
+.lp-visible ul{margin-top:.9rem;display:grid;gap:.6rem}
+.lp-visible li{position:relative;padding-left:1.4rem}
+.lp-visible div:first-child li::before{content:"";position:absolute;left:.1rem;top:.45em;width:.65rem;height:.35rem;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.lp-visible div:last-child li::before{content:"";position:absolute;left:0;top:.72em;width:.75rem;height:2px;background:var(--red)}
+
+/* ---------- Cierre y pie ---------- */
+.lp-close{padding-top:clamp(3.5rem,8vw,6rem);padding-bottom:clamp(3.5rem,8vw,6rem)}
+.lp-close p{margin-top:1rem;max-width:56ch;color:var(--muted)}
+.lp-footer{background:var(--asphalt);color:#c3d1e4;padding:1.8rem 0}
+.lp-footer-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 2rem}
+.lp-footer .lp-brand{color:#fff}
+.lp-footer p{font-size:.92rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1020px){
+  .lp-blocks{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-block:nth-child(2)::after{display:none}
+}
+@media (max-width:900px){
+  .lp-nav{display:none}
+  .lp-hero{grid-template-columns:1fr}
+  .lp-ticket-wrap{justify-self:start;max-width:360px}
+  .lp-ticket-wrap figcaption{text-align:left}
+  .lp-split{grid-template-columns:1fr}
+  .lp-split-head{position:static}
+}
+@media (max-width:640px){
+  .lp-header{gap:1rem}
+  .lp-link{display:none}
+  .lp-blocks{grid-template-columns:1fr}
+  .lp-block::after{display:none}
+  .lp-visible{grid-template-columns:1fr}
+  .lp-table tbody th{white-space:normal;width:38%}
+  .lp-btn-amber,.lp-btn-ghost{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .lp-ticket{animation:none}
+}

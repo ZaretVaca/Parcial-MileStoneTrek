@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Viajes')}"></head>
+<body>
+<div class="d-flex flex-column flex-md-row">
+  <nav th:replace="~{fragments/layout :: menu('viajes')}"></nav>
+  <main class="flex-grow-1 p-4 bg-light">
+    <h1 class="h3" th:text="${yo.rol.name() == 'CONDUCTOR'} ? 'Mis viajes' : 'Viajes'">Viajes</h1>
+    <p class="text-muted" th:switch="${yo.rol.name()}">
+      <span th:case="'DESPACHADOR'">Crea viajes con su carga, camión, conductor y cliente. El sistema rechaza el viaje si el peso declarado supera la capacidad del camión.</span>
+      <span th:case="'CONDUCTOR'">Viajes que tienes asignados. Entra a uno para registrar sus eventos.</span>
+      <span th:case="'SUPERVISOR_BODEGA'">Entra a un viaje en curso para registrar el pesaje en origen y destino y confirmar el precinto.</span>
+      <span th:case="*">Consulta de viajes y de su historial cronológico. Solo lectura.</span>
+    </p>
+    <div th:replace="~{fragments/layout :: mensajes}"></div>
+
+    <div class="card mb-3" th:if="${yo.rol.name() == 'DESPACHADOR'}"><div class="card-body">
+      <h2 class="h6">Crear viaje</h2>
+      <p class="small text-muted mb-3" th:if="${#lists.isEmpty(clientes) or #lists.isEmpty(conductores) or #lists.isEmpty(flota)}">
+        Para crear un viaje se necesita al menos un camión registrado, un conductor activo (cuenta corporativa con rol Conductor) y un cliente activo (cuenta personal).</p>
+      <form th:action="@{/viajes}" method="post" class="row g-3 align-items-end">
+        <div class="col-md-4"><label class="form-label" for="clienteId">Cliente</label>
+          <select class="form-select" id="clienteId" name="clienteId" required>
+            <option value="">Selecciona…</option>
+            <option th:each="c : ${clientes}" th:value="${c.id}" th:selected="${clienteId != null and clienteId == c.id}"
+                    th:text="${c.nombre} + ' (' + ${c.email} + ')'"></option>
+          </select></div>
+        <div class="col-md-4"><label class="form-label" for="camionId">Camión</label>
+          <select class="form-select" id="camionId" name="camionId" required>
+            <option value="">Selecciona…</option>
+            <option th:each="k : ${flota}" th:value="${k.id}" th:selected="${camionId != null and camionId == k.id}"
+                    th:text="${k.placa} + ' · ' + ${#numbers.formatDecimal(k.capacidadTon, 1, 2)} + ' t'"></option>
+          </select></div>
+        <div class="col-md-4"><label class="form-label" for="conductorId">Conductor</label>
+          <select class="form-select" id="conductorId" name="conductorId" required>
+            <option value="">Selecciona…</option>
+            <option th:each="d : ${conductores}" th:value="${d.id}" th:selected="${conductorId != null and conductorId == d.id}"
+                    th:text="${d.nombre}"></option>
+          </select></div>
+        <div class="col-md-5"><label class="form-label" for="tipoCarga">Tipo de carga</label>
+          <input class="form-control" id="tipoCarga" name="tipoCarga" maxlength="80" placeholder="Cemento en sacos" th:value="${tipoCarga}" required></div>
+        <div class="col-md-4"><label class="form-label" for="peso">Peso declarado (toneladas)</label>
+          <input class="form-control" id="peso" name="peso" inputmode="decimal" placeholder="28,5" th:value="${peso}" required></div>
+        <div class="col-md-3"><button class="btn btn-warning w-100 fw-bold">Crear viaje</button></div>
+      </form>
+    </div></div>
+
+    <div class="card"><div class="card-body">
+      <h2 class="h6">Viajes (<span th:text="${#lists.size(lista)}">0</span>)</h2>
+      <div class="table-responsive"><table class="table align-middle mb-0">
+        <thead><tr><th>Código</th><th>Cliente</th><th>Camión</th><th>Conductor</th><th>Carga</th><th>Peso declarado</th><th>Estado</th><th>Semáforo</th><th></th></tr></thead>
+        <tbody>
+          <tr th:each="v : ${lista}">
+            <td class="fw-bold" th:text="${v.codigo}">VJ-0001</td>
+            <td th:text="${v.cliente.nombre}">Cliente</td>
+            <td th:text="${v.camion.placa}">ABC123</td>
+            <td th:text="${v.conductor.nombre}">Conductor</td>
+            <td th:text="${v.tipoCarga}">Carga</td>
+            <td><span th:text="${#numbers.formatDecimal(v.pesoDeclaradoTon, 1, 3)}">0</span> t</td>
+            <td><span th:replace="~{fragments/layout :: estado(${v.estado})}"></span></td>
+            <td><span th:replace="~{fragments/layout :: semaforo(${analisis[v.id].semaforo})}"></span></td>
+            <td><a class="btn btn-outline-secondary btn-sm" th:href="@{/viajes/{id}(id=${v.id})}">Historial</a></td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(lista)}"><td colspan="9" class="text-muted">Aún no hay viajes.</td></tr>
+        </tbody></table></div>
+    </div></div>
+  </main>
+</div>
+</body>
+</html>
